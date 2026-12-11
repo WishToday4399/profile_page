@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>曹广川 · AGV 调度工程师</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --bg-soft: #151b26;
+    --card: #1b2330;
+    --line: #2a3446;
+    --text: #e8ecf3;
+    --text-soft: #9aa6ba;
+    --accent: #5b8cff;
+    --accent-2: #22d3ee;
+    --accent-soft: rgba(91, 140, 255, 0.14);
+    --radius: 14px;
+    --max: 1200px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  ::selection { background: var(--accent); color: #fff; }
+
+  .container {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* ===== 导航 ===== */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 24px;
+    max-width: var(--max);
+    margin: 0 auto;
+    background: rgba(15, 17, 21, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav .logo {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  .nav .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 22px; align-items: center; }
+  .nav-links a {
+    font-size: 15px;
+    color: var(--text-soft);
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    padding: 6px 16px;
+    border: 1px solid var(--accent);
+    border-radius: 20px;
+    color: var(--accent) !important;
+    font-size: 15px;
+    transition: all .2s;
+  }
+  .nav-cta:hover { background: var(--accent); color: #fff !important; }
+  /* ===== Hero 区 ===== */
+  .hero { padding: 88px 0 72px; }
+  .hero .eyebrow {
+    background: linear-gradient(120deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: clamp(22px, 2.6vw, 32px);
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(32px, 5vw, 64px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -1px;
+  }
+  .hero h1 .accent {
+    background: linear-gradient(120deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero .headline {
+    font-size: clamp(22px, 2.6vw, 32px);
+    color: var(--text-soft);
+    margin-top: 8px;
+    font-weight: 400;
+  }
+  .hero .intro {
+    font-size: 15px;
+    color: var(--text-soft);
+    margin-top: 20px;
+    max-width: 100%;
+  }
+  .hero-cta { display: flex; gap: 14px; margin-top: 32px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block;
+    padding: 11px 24px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: all .2s;
+    cursor: pointer;
+  }
+  .btn-primary {
+    background: linear-gradient(120deg, var(--accent), var(--accent-2));
+    color: #fff;
+  }
+  .btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
+  .btn-ghost {
+    border: 1px solid var(--line);
+    color: var(--text-soft);
+  }
+  .btn-ghost:hover { border-color: var(--text); color: var(--text); }
+
+  .hero-meta {
+    display: flex;
+    gap: 32px;
+    margin-top: 48px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+    flex-wrap: wrap;
+  }
+  .hero-meta .stat .num {
+    font-size: clamp(22px, 2.6vw, 32px);
+    font-weight: 700;
+    color: var(--text);
+  }
+  .hero-meta .stat .label {
+    font-size: 15px;
+    color: var(--text-soft);
+  }
+
+  /* ===== 区块通用 ===== */
+  .section { padding: 56px 0; border-top: 1px solid var(--line); }
+  .section-head { margin-bottom: 28px; }
+  .section-head .tag {
+    background: linear-gradient(120deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: clamp(16px, 1.6vw, 20px);
+    letter-spacing: 2px;
+    font-weight: 600;
+  }
+  .section-title {
+    font-size: clamp(28px, 3.4vw, 44px);
+    font-weight: 700;
+    margin-top: 6px;
+    letter-spacing: -0.5px;
+  }
+
+  /* ===== 关于 ===== */
+  .about-text { font-size: 15px; color: var(--text-soft); max-width: 100%; }
+  .about-text strong { color: var(--text); font-weight: 600; }
+
+  /* ===== 作品 / 项目卡片 ===== */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    transition: transform .15s, border-color .15s;
+  }
+  .card:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .card .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .card .folder { color: var(--accent); font-size: 20px; }
+  .card .link-icon { color: var(--text-soft); font-size: 16px; }
+  .card .link-icon:hover { color: var(--accent); }
+  .card h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    line-height: 1.4;
+  }
+  .card h3 .name { min-width: 0; }
+  .card .card-time {
+    font-size: 15px;
+    color: var(--text-soft);
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .card p { font-size: 15px; color: var(--text-soft); flex: 1; text-align: justify; }
+  .card .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+  .tag-pill {
+    font-size: 15px;
+    padding: 4px 14px;
+    border-radius: 14px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  /* ===== 经历时间线 ===== */
+  .timeline { position: relative; padding-left: 24px; }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 5px; top: 6px; bottom: 6px;
+    width: 2px;
+    background: var(--line);
+  }
+  .timeline-item { position: relative; padding: 0 0 32px 20px; }
+  .timeline-item:last-child { padding-bottom: 0; }
+  .timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -24px; top: 8px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 3px solid var(--accent);
+  }
+  .timeline-item .time {
+    font-size: 15px;
+    color: var(--accent);
+    font-weight: 500;
+    letter-spacing: 1px;
+  }
+  .timeline-item h3 { font-size: 16px; margin: 4px 0 6px; }
+  .timeline-item .role { font-size: 15px; color: var(--text); margin-bottom: 6px; }
+  .timeline-item p { font-size: 15px; color: var(--text-soft); }
+  .timeline-item ul { list-style: none; margin-top: 8px; }
+  .timeline-item li {
+    font-size: 15px;
+    color: var(--text-soft);
+    padding-left: 16px;
+    position: relative;
+    margin-bottom: 6px;
+  }
+  .timeline-item li::before {
+    content: "·";
+    position: absolute;
+    left: 2px;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* ===== 技能 ===== */
+  .skill-group { margin-bottom: 28px; }
+  .skill-group .group-name {
+    font-size: 15px;
+    color: var(--text-soft);
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+    font-weight: 600;
+  }
+  .skill-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+  .skill-pill {
+    padding: 8px 18px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-size: 15px;
+    color: var(--text);
+    transition: all .2s;
+  }
+  .skill-pill:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ===== 荣誉 ===== */
+  .honor-list { display: flex; flex-direction: column; gap: 10px; }
+  .honor-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+    color: var(--text-soft);
+  }
+  .honor-item .dot { color: var(--accent); font-size: 18px; line-height: 1; }
+
+  /* ===== 联系 ===== */
+  .contact-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+  .contact-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px;
+    transition: border-color .15s;
+  }
+  .contact-card:hover { border-color: var(--accent); }
+  .contact-card .icon { font-size: 20px; margin-bottom: 10px; }
+  .contact-card h3 { font-size: 15px; margin-bottom: 4px; }
+  .contact-card p { font-size: 15px; color: var(--text-soft); }
+
+  /* ===== 页脚 ===== */
+  .footer {
+    text-align: center;
+    padding: 40px 0 20px;
+    color: var(--text-soft);
+    font-size: 15px;
+    border-top: 1px solid var(--line);
+  }
+  .footer .heart { color: var(--accent); }
+
+  @media (max-width: 640px) {
+    .nav-links a:not(.nav-cta) { display: none; }
+    .hero-meta { gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 导航 -->
+  <nav class="nav">
+    <div class="logo">感谢访问</div>
+    <div class="nav-links">
+      <a href="#about">关于</a>
+      <a href="#work">项目</a>
+      <a href="#experience">经历</a>
+      <a href="#skills">技能</a>
+      <a href="#contact" class="nav-cta">联系我</a>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <!-- Hero 区 -->
+    <header class="hero">
+      <div class="eyebrow">您好，欢迎了解我的简历与工作经历</div>
+      <h1>曹广川</h1>
+      <div class="headline">AGV 实施工程师 · 专注仓储物流自动化</div>
+      <p class="intro">
+        熟悉 AGV 调度交管系统、SLAM 定位建图与 ROS 导航，具备现场实施、系统优化与团队带队经验。
+        在职期间主导多个工厂基地的调度系统部署与堵车优化，助力产能爬升。
+      </p>
+      <div class="hero-cta">
+        <a href="#work" class="btn btn-primary">查看项目</a>
+        <a href="#contact" class="btn btn-ghost">联系我</a>
+      </div>
+      <div class="hero-meta">
+        <div class="stat"><div class="num">10+</div><div class="label">实施基地</div></div>
+        <div class="stat"><div class="num">3 年</div><div class="label">工作经验</div></div>
+        <div class="stat"><div class="num">0 次</div><div class="label">现场客诉</div></div>
+      </div>
+    </header>
+
+    <!-- 关于 -->
+    <section class="section" id="about">
+      <div class="section-head">
+        <div class="tag">01 · 关于</div>
+        <h2 class="section-title">关于我</h2>
+      </div>
+      <p class="about-text">
+        网络工程专业本科毕业，<strong>阿里云 ACA 云计算助理工程师</strong>，具备扎实的 Linux 系统、MySQL 数据库
+        与 VMware 虚拟化基础。在职期间<strong>多次组织、带领团队</strong>出色完成现场任务，踏实肯干、动手能力强，
+        具备团队精神与合作意识。能迅速适应工作环境，竭尽全力为团队与客户创造价值。
+      </p>
+    </section>
+
+    <!-- 项目经历 -->
+    <section class="section" id="work">
+      <div class="section-head">
+        <div class="tag">02 · 项目</div>
+        <h2 class="section-title">项目经历</h2>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="card-top"><span class="folder">▤</span></div>
+          <h3><span class="name">北京小米汽车</span><span class="card-time">2025 — 至今</span></h3>
+          <p>配合上层系统维护 AGV 搬运与 IWMS 出入库，排查任务积压与数据异常，维修硬件损坏车辆，统计异常率并推进验收交付。</p>
+          <div class="tags">
+            <span class="tag-pill">CTU</span>
+            <span class="tag-pill">STU</span>
+            <span class="tag-pill">IWMS</span>
+            <span class="tag-pill">验收交付</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="folder">▤</span></div>
+          <h3><span class="name">银川天地奔牛</span><span class="card-time">2025</span></h3>
+          <p>完成 AGV 叉车基础实施、SLAM 建图与路径规划，开展出入库业务测试与立库联调，推进上线并培训客户自主运维。</p>
+          <div class="tags">
+            <span class="tag-pill">RCS</span>
+            <span class="tag-pill">SLAM</span>
+            <span class="tag-pill">叉车</span>
+            <span class="tag-pill">独立实施</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="folder">▤</span></div>
+          <h3><span class="name">包头晶澳</span><span class="card-time">2025</span></h3>
+          <p>基于 3.X 系统，掌握晶棒转运流程与跨楼层小车认知，学习叉车、重载硬件更换后的加密与 IP 设置，配合调整点位提升对接精度。</p>
+          <div class="tags">
+            <span class="tag-pill">叉车</span>
+            <span class="tag-pill">切片</span>
+            <span class="tag-pill">跨楼层</span>
+            <span class="tag-pill">MCS</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="folder">▤</span></div>
+          <h3><span class="name">潍坊福田</span><span class="card-time">2024 — 2025</span></h3>
+          <p>负责运维陪产阶段现场维稳，跟进纹理地图自更新、rtas 定时器卡死等问题，评估整改定位丢失卡死异常，降低异常频率。</p>
+          <div class="tags">
+            <span class="tag-pill">运维陪产</span>
+            <span class="tag-pill">纹理混合导航</span>
+            <span class="tag-pill">潜伏车</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="folder">▤</span></div>
+          <h3><span class="name">中润光能老挝基地</span><span class="card-time">2024.06 — 2024.08</span></h3>
+          <p>针对现场堵车问题优化调度交管系统，多方联动调整后，堵车次数较之前减少 70%，协助甲方顺利爬升产能。</p>
+          <div class="tags">
+            <span class="tag-pill">光伏</span>
+            <span class="tag-pill">调度交管</span>
+            <span class="tag-pill">产能爬升</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="folder">▤</span></div>
+          <h3><span class="name">扬州晶澳</span><span class="card-time">2024.04 — 2024.06</span></h3>
+          <p>主导调度系统与各机台通讯协议对接与信号测试，部署调度服务器与程序，规划 AGV 路径，保证顺利投产。</p>
+          <div class="tags">
+            <span class="tag-pill">系统实施</span>
+            <span class="tag-pill">协议对接</span>
+            <span class="tag-pill">路径规划</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 工作经历 -->
+    <section class="section" id="experience">
+      <div class="section-head">
+        <div class="tag">03 · 经历</div>
+        <h2 class="section-title">工作与教育</h2>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="time">2024.11 — 至今</div>
+          <h3>杭州海康机器人</h3>
+          <div class="role">AGV 实施工程师</div>
+          <ul>
+            <li>负责 AGV 现场实施与运维，覆盖潜伏车、CTU、叉车、重载车等多种车型，完成 SLAM 建图、路径规划与系统部署</li>
+            <li>主导小米汽车总装立库 CTU、银川天地奔牛立库、包头晶澳等项目的现场维稳、业务测试、硬件维修与验收交付</li>
+            <li>对客户开展 AGV 基础操作及异常处理培训，提升客户自主运维能力，保障现场连续稳定运行</li>
+          </ul>
+        </div>
+        <div class="timeline-item">
+          <div class="time">2023.09 — 2024.08</div>
+          <h3>广州蓝海机器人</h3>
+          <div class="role">AGV 调度工程师</div>
+          <ul>
+            <li>优化调度交管系统，推动多方联动，现场堵车次数减少 70%，获甲方设备部好评</li>
+            <li>跟踪调度派车逻辑（待命点、决策点、缓存机），形成优化文档并协助总部研发修改调度程序</li>
+          </ul>
+        </div>
+        <div class="timeline-item">
+          <div class="time">2019.09 — 2023.06</div>
+          <h3>贵州理工学院</h3>
+          <div class="role">网络工程（本科）</div>
+          <ul>
+            <li>主修 Linux 高级应用、MySQL、Java、C 语言、数据结构、计算机视觉、Python、Web 前端等课程</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 技能 -->
+    <section class="section" id="skills">
+      <div class="section-head">
+        <div class="tag">04 · 技能</div>
+        <h2 class="section-title">专业技能</h2>
+      </div>
+      <div class="skill-group">
+        <div class="group-name">核心方向</div>
+        <div class="skill-pills">
+          <span class="skill-pill">AGV 调度系统</span>
+          <span class="skill-pill">RCS 调度</span>
+          <span class="skill-pill">SLAM 定位建图</span>
+          <span class="skill-pill">IWMS 仓储管理</span>
+          <span class="skill-pill">路径规划</span>
+          <span class="skill-pill">多车型实施</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="group-name">系统与工具</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Linux</span>
+          <span class="skill-pill">MySQL</span>
+          <span class="skill-pill">postgreSQL</span>
+          <span class="skill-pill">postman</span>
+          <span class="skill-pill">SSH</span>
+          <span class="skill-pill">databus</span>
+          <span class="skill-pill">VMware</span>
+          <span class="skill-pill">服务器部署</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="group-name">编程基础</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Python</span>
+          <span class="skill-pill">Java</span>
+          <span class="skill-pill">C 语言</span>
+          <span class="skill-pill">Web 前端</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 荣誉 -->
+    <section class="section" id="honor">
+      <div class="section-head">
+        <div class="tag">05 · 荣誉</div>
+        <h2 class="section-title">个人荣誉</h2>
+      </div>
+      <div class="honor-list">
+        <div class="honor-item"><span class="dot">✦</span>市级防疫抗疫优秀青年志愿者</div>
+        <div class="honor-item"><span class="dot">✦</span>学院文体积极分子</div>
+        <div class="honor-item"><span class="dot">✦</span>师生事务服务中心优秀干事</div>
+      </div>
+    </section>
+
+    <!-- 联系 -->
+    <section class="section" id="contact">
+      <div class="section-head">
+        <div class="tag">06 · 联系</div>
+        <h2 class="section-title">联系我</h2>
+      </div>
+      <div class="contact-grid">
+        <a class="contact-card" href="tel:18336542195">
+          <div class="icon">📱</div>
+          <h3>手机</h3>
+          <p>18336542195</p>
+        </a>
+        <a class="contact-card" href="mailto:584471706@qq.com">
+          <div class="icon">✉️</div>
+          <h3>邮箱</h3>
+          <p>584471706@qq.com</p>
+        </a>
+        <div class="contact-card">
+          <div class="icon">📍</div>
+          <h3>现居</h3>
+          <p>河南省周口市</p>
+        </div>
+        <div class="contact-card">
+          <div class="icon">🎂</div>
+          <h3>出生</h3>
+          <p>2002.02</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+      © 2026 曹广川
+    </footer>
+
+  </div>
+</body>
+</html>
